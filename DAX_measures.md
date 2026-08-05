@@ -1,33 +1,32 @@
-# DAX Measures Documentation — Coffee Sales Dashboard
+# DAX Measures Documentation: Coffee Sales Dashboard
 
-This document catalogs all DAX measures used in the Coffee Sales Analysis Power BI dashboard, organized by category.
+Catalog of DAX calculated measures and time intelligence expressions utilized in the Coffee Sales Power BI report.
 
 ---
 
-## 📊 Core KPI Measures
+## 1. Core KPI Measures
 
 ### Total Revenue
 ```dax
 Total Revenue = SUM(Coffe_sales[money])
 ```
-**Purpose**: Primary revenue metric. Sum of all transaction amounts.  
-**Used in**: KPI card, all revenue-based visuals.
+Sum of all transaction amounts.
 
 ### Total Cups Sold
 ```dax
 Total Cups Sold = COUNTROWS(Coffe_sales)
 ```
-**Purpose**: Total number of transactions (proxy for units sold).
+Aggregate transaction volume.
 
 ### Average Order Value (AOV)
 ```dax
 Average Order Value = DIVIDE([Total Revenue], [Total Cups Sold], 0)
 ```
-**Purpose**: Revenue per transaction. Key indicator of pricing effectiveness.
+Mean revenue generated per transaction.
 
 ---
 
-## 🕐 Time-Based Measures
+## 2. Temporal & Segmentation Measures
 
 ### Peak Sales Hour
 ```dax
@@ -37,8 +36,7 @@ CALCULATE(
     TOPN(1, ALL(Coffe_sales[hour_of_day]), [Total Revenue], DESC)
 )
 ```
-**Purpose**: Identifies the single hour generating the most revenue.  
-**Result**: 10 AM consistently.
+Identifies the specific hour producing maximum total sales volume.
 
 ### Weekday Revenue
 ```dax
@@ -54,9 +52,9 @@ CALCULATE([Total Revenue], Coffe_sales[Weekday] IN {"Sat", "Sun"})
 
 ---
 
-## 📈 Time Intelligence (YoY / MoM)
+## 3. Time Intelligence (YoY & MoM Growth)
 
-### Month-over-Month Revenue Growth
+### Month-over-Month Growth
 ```dax
 MoM Growth % =
 VAR CurrentMonth = [Total Revenue]
@@ -68,7 +66,6 @@ VAR PreviousMonth =
 RETURN
     DIVIDE(CurrentMonth - PreviousMonth, PreviousMonth, 0)
 ```
-**Purpose**: Tracks momentum. Positive = growth, Negative = decline.
 
 ### Year-over-Year Revenue
 ```dax
@@ -79,36 +76,12 @@ CALCULATE(
 )
 ```
 
-### YoY Growth %
-```dax
-YoY Growth % =
-VAR CurrentYear = [Total Revenue]
-VAR LastYear = [YoY Revenue]
-RETURN
-    DIVIDE(CurrentYear - LastYear, LastYear, 0)
-```
-
 ---
 
-## 🏆 Product Analysis
-
-### Top Selling Product
-```dax
-Top Selling Product =
-CALCULATE(
-    MAX(Coffe_sales[coffee_name]),
-    TOPN(1, ALL(Coffe_sales[coffee_name]), [Total Cups Sold], DESC)
-)
-```
-
----
-
-## 🔮 What-If Parameter: Price Elasticity
+## 4. What-If Price Elasticity Simulation
 
 ### Price Adjustment Parameter
 ```dax
--- Created via Power BI What-If Parameter feature
--- Range: -20% to +30%, step: 5%
 Price Adjustment = GENERATESERIES(-0.20, 0.30, 0.05)
 ```
 
@@ -122,19 +95,4 @@ VAR AdjustedRevenue = [Total Revenue] * (1 + PriceChange) * (1 + DemandChange)
 RETURN
     AdjustedRevenue
 ```
-**Logic**: Uses price elasticity of demand (-1.2) to estimate how demand changes when price changes.  
-**Example**: +10% price → -12% demand → net revenue impact = -3.2%
-
-### Revenue Impact
-```dax
-Revenue Impact = [Simulated Revenue] - [Total Revenue]
-```
-**Purpose**: Shows the ₹ change from the pricing scenario vs. baseline.
-
----
-
-## 📝 Notes
-
-- **Elasticity assumption** (-1.2) is a moderate value typical for specialty coffee. Adjust based on actual A/B test data if available.
-- **SAMEPERIODLASTYEAR** requires a proper date table with continuous dates for accurate YoY calculations.
-- All measures use `DIVIDE()` instead of `/` to handle division-by-zero gracefully.
+Simulates price elasticity impacts assuming an elasticity factor of -1.2.
