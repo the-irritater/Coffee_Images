@@ -2,7 +2,7 @@
 
 Catalog of DAX calculated measures and time intelligence expressions utilized in the Coffee Sales Power BI report.
 
----
+-
 
 ## 1. Core KPI Measures
 
@@ -24,7 +24,7 @@ Average Order Value = DIVIDE([Total Revenue], [Total Cups Sold], 0)
 ```
 Mean revenue generated per transaction.
 
----
+-
 
 ## 2. Temporal & Segmentation Measures
 
@@ -50,7 +50,7 @@ Weekend Revenue =
 CALCULATE([Total Revenue], Coffe_sales[Weekday] IN {"Sat", "Sun"})
 ```
 
----
+-
 
 ## 3. Time Intelligence (YoY & MoM Growth)
 
@@ -76,7 +76,7 @@ CALCULATE(
 )
 ```
 
----
+-
 
 ## 4. What-If Price Elasticity Simulation
 

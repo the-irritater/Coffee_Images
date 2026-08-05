@@ -2,7 +2,7 @@
 
 Documentation detailing data cleaning and feature transformation steps executed using Power Query (M Language).
 
----
+-
 
 ## 1. Source Data Loading & Type Casting
 
@@ -23,7 +23,7 @@ in
     Changed_Types
 ```
 
----
+-
 
 ## 2. Temporal Feature Extraction
 
@@ -44,7 +44,7 @@ in
     Add_IsWeekend
 ```
 
----
+-
 
 ## 3. Data Cleansing & Missing Value Resolution
 

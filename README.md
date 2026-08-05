@@ -12,7 +12,7 @@ Retail operations require visibility into temporal demand shifts and product rev
 ## Key Performance Indicators
 
 | Metric | Measured Value |
-|---|---|
+|-|-|
 | Total Revenue | 112,000 |
 | Total Transactions | 3,200+ |
 | Peak Demand Window | 10:00 AM |
